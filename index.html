@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Fieldmark: hunting and fishing logbook</title>
+<meta name="description" content="Fieldmark is a private hunting and fishing logbook for iPhone and Android. Coming in January to the App Store and Google Play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%232E5C45'/%3E%3Crect x='352' y='248' width='105' height='529' rx='16' fill='%23fff'/%3E%3Crect x='352' y='248' width='337' height='105' rx='16' fill='%23fff'/%3E%3Crect x='488' y='472' width='185' height='97' rx='20' fill='%23D9531A'/%3E%3C/svg%3E">
+<style>
+  :root { --spruce:#2E5C45; --blaze:#D9531A; --ink:#1B2520; --fog:#EDF0EA; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         font-family: Poppins, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background:var(--fog); color:var(--ink); padding:24px; }
+  main { max-width:420px; width:100%; text-align:center; }
+  svg.mark { width:96px; height:96px; }
+  h1 { font-size:32px; letter-spacing:1px; margin:16px 0 4px; }
+  .tag { color:#5b6a62; margin:0 0 28px; }
+  .card { background:#fff; border-radius:20px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,.06); }
+  .soon { font-size:22px; font-weight:700; margin:0 0 8px; }
+  .soon span { color:var(--blaze); }
+  p { line-height:1.5; margin:0 0 16px; }
+  .btn { display:block; padding:14px 18px; border-radius:999px; text-decoration:none; font-weight:700; margin-top:12px; }
+  .primary { background:var(--spruce); color:#fff; }
+  .secondary { border:2px solid var(--spruce); color:var(--spruce); }
+  .stores { display:none; }
+  small { display:block; color:#5b6a62; margin-top:24px; line-height:1.5; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="230" fill="#2E5C45"/><rect x="352" y="248" width="105" height="529" rx="16" fill="#fff"/><rect x="352" y="248" width="337" height="105" rx="16" fill="#fff"/><rect x="488" y="472" width="185" height="97" rx="20" fill="#D9531A"/></svg>
+  <h1>FIELDMARK</h1>
+  <p class="tag">Hunting &amp; fishing logbook</p>
+
+  <div class="card" id="coming">
+    <p class="soon">Coming in <span>January</span></p>
+    <p>Snap a photo of your catch or harvest and Fieldmark logs the time, conditions and species, checks your state's seasons and limits, and shows patterns from your own trips. Your log stays on your phone.</p>
+    <a class="btn primary" href="https://www.facebook.com/fieldmarkapp">Follow Fieldmark on Facebook</a>
+    <a class="btn secondary" href="https://www.instagram.com/fieldmarkapp">Follow on Instagram</a>
+  </div>
+
+  <!-- At launch: set LIVE = true and fill in the two store links. Phones are sent to their store automatically. -->
+  <div class="card stores" id="stores">
+    <p class="soon">Get Fieldmark</p>
+    <a class="btn primary" id="ios" href="#">Download on the App Store</a>
+    <a class="btn primary" id="android" href="#">Get it on Google Play</a>
+  </div>
+
+  <small>Questions? support@fieldmarkapp.co</small>
+</main>
+<script>
+  var LIVE = false;
+  var APP_STORE = "";   // e.g. https://apps.apple.com/app/id0000000000
+  var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.timmerlino.fieldmark";
+  if (LIVE) {
+    document.getElementById('coming').style.display = 'none';
+    document.getElementById('stores').style.display = 'block';
+    document.getElementById('ios').href = APP_STORE;
+    document.getElementById('android').href = PLAY_STORE;
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua) && APP_STORE) location.replace(APP_STORE);
+    else if (/Android/i.test(ua)) location.replace(PLAY_STORE);
+  }
+</script>
+</body>
+</html>
