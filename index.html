@@ -40,7 +40,7 @@
     <a class="btn secondary" href="https://www.instagram.com/fieldmarkapp">Follow on Instagram</a>
   </div>
 
-  <!-- At launch: set LIVE = true and fill in the two store links. Phones are sent to their store automatically. -->
+  <!-- At launch: set LIVE = true (both store links are filled in). Phones are sent to their store automatically. -->
   <div class="card stores" id="stores">
     <p class="soon">Get Fieldmark</p>
     <a class="btn primary" id="ios" href="#">Download on the App Store</a>
@@ -51,7 +51,7 @@
 </main>
 <script>
   var LIVE = false;
-  var APP_STORE = "";   // e.g. https://apps.apple.com/app/id0000000000
+  var APP_STORE = "https://apps.apple.com/app/id6830856051";
   var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.timmerlino.fieldmark";
   if (LIVE) {
     document.getElementById('coming').style.display = 'none';
@@ -59,7 +59,8 @@
     document.getElementById('ios').href = APP_STORE;
     document.getElementById('android').href = PLAY_STORE;
     var ua = navigator.userAgent || '';
-    if (/iPhone|iPad|iPod/i.test(ua) && APP_STORE) location.replace(APP_STORE);
+    var iOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if (iOS && APP_STORE) location.replace(APP_STORE);
     else if (/Android/i.test(ua)) location.replace(PLAY_STORE);
   }
 </script>
