@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get Fieldmark: hunting and fishing logbook</title>
-<meta name="description" content="Fieldmark is a private hunting and fishing logbook for iPhone and Android. Coming in January to the App Store and Google Play.">
+<meta name="description" content="Fieldmark is a private hunting and fishing logbook for iPhone, iPad and Android, on the App Store and Google Play.">
+<link rel="canonical" href="https://get.fieldmarkapp.co/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='230' fill='%232E5C45'/%3E%3Crect x='352' y='248' width='105' height='529' rx='16' fill='%23fff'/%3E%3Crect x='352' y='248' width='337' height='105' rx='16' fill='%23fff'/%3E%3Crect x='488' y='472' width='185' height='97' rx='20' fill='%23D9531A'/%3E%3C/svg%3E">
 <style>
   :root { --spruce:#2E5C45; --blaze:#D9531A; --ink:#1B2520; --fog:#EDF0EA; }
@@ -40,7 +41,7 @@
     <a class="btn secondary" href="https://www.instagram.com/fieldmarkapp">Follow on Instagram</a>
   </div>
 
-  <!-- At launch: set LIVE = true (both store links are filled in). Phones are sent to their store automatically. -->
+  <!-- Goes live on its own at launch (Jan 1, 2027, 12:00 AM Eastern). Phones are then sent to their store automatically. -->
   <div class="card stores" id="stores">
     <p class="soon">Get Fieldmark</p>
     <a class="btn primary" id="ios" href="#">Download on the App Store</a>
@@ -50,7 +51,10 @@
   <small>Questions? support@fieldmarkapp.co</small>
 </main>
 <script>
-  var LIVE = false;
+  // Launch: Jan 1, 2027, 12:00 AM Eastern (05:00 UTC). FORCE: true = store buttons now, false = "Coming in January" even after launch.
+  var LAUNCH_AT = Date.UTC(2027, 0, 1, 5, 0, 0);
+  var FORCE = null;
+  var LIVE = FORCE === null ? Date.now() >= LAUNCH_AT : FORCE;
   var APP_STORE = "https://apps.apple.com/app/id6830856051";
   var PLAY_STORE = "https://play.google.com/store/apps/details?id=com.timmerlino.fieldmark";
   if (LIVE) {
